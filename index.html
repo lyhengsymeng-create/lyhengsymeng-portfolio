@@ -1,348 +1,234 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title><!-- REPLACE WITH YOUR NAME -->Lyheng symeng — Java Backend Developer</title>
-<meta name="description" content="Portfolio of a Java backend developer specializing in Spring Boot, REST APIs, and database-driven systems." />
-
-<!-- Fonts: JetBrains Mono for code-flavored headings/logo, Inter for body copy -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lyheng Symeng | Computer Science Student and Aspiring Junior Full-Stack Developer</title>
+  <meta name="description"
+    content="Portfolio of Lyheng Symeng, a third-year Computer Science student at RUPP seeking a Software Developer Internship or Junior Developer opportunity.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lyheng Symeng | Aspiring Junior Full-Stack Developer">
+  <meta property="og:description"
+    content="Backend and full-stack projects built with Spring Boot, ASP.NET Core and Angular.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Instrument+Serif&family=Noto+Sans+Khmer:wght@400;600&family=Noto+Serif+Khmer:wght@400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
-
-<!-- Skip link for keyboard/screen-reader users -->
-<a class="skip-link" href="#home">Skip to content</a>
-
-<!-- ============ NAVIGATION ============ -->
-<header class="navbar" id="navbar">
-  <nav class="nav-inner" aria-label="Primary">
-    <a href="#home" class="nav-logo" id="navLogo" aria-label="Home">
-      <!-- Each character is wrapped so JS can stagger a drop-in reveal on load -->
-      <span class="logo-text" id="logoText" data-text="lyheng.dev()">lyheng.dev()</span>
-      <span class="logo-underline" id="logoUnderline" aria-hidden="true"></span>
-    </a>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home" class="nav-link">Home</a></li>
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="#skills" class="nav-link">Skills</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-    </ul>
-
-    <div class="nav-actions">
-      <!-- Dark / light mode toggle -->
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="true">
-        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-
-      <!-- Hamburger for mobile -->
-      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Mobile slide-in menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="#home" class="mobile-link">Home</a></li>
-      <li><a href="#about" class="mobile-link">About</a></li>
-      <li><a href="#projects" class="mobile-link">Projects</a></li>
-      <li><a href="#skills" class="mobile-link">Skills</a></li>
-      <li><a href="#contact" class="mobile-link">Contact</a></li>
-    </ul>
-  </div>
-  <div class="mobile-overlay" id="mobileOverlay"></div>
-</header>
-
-<main>
-
-  <!-- ============ HERO / #home ============ -->
-  <section class="hero" id="home">
-    <!-- Soft floating gradient blobs behind the terminal card -->
-    <div class="hero-bg" aria-hidden="true">
-      <span class="blob blob-a"></span>
-      <span class="blob blob-b"></span>
-      <span class="blob blob-c"></span>
-      <div class="grid-overlay"></div>
-    </div>
-
-    <div class="hero-inner">
-      <!-- Terminal-window styled introduction: chrome dots + typed output -->
-      <div class="terminal" id="terminal">
-        <div class="terminal-titlebar">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-          <span class="terminal-name">bash — profile.sh</span>
-        </div>
-        <div class="terminal-body">
-          <p class="term-line term-cmd"><span class="prompt">$</span> whoami</p>
-          <h1 class="hero-heading">
-            Hi, I'm <!-- REPLACE WITH YOUR NAME --><span class="accent-text">Lyheng Symeng</span>
-          </h1>
-          <p class="term-line term-role">
-            <span class="prompt">&gt;</span>
-            <span id="roleText" class="role-text"></span><span class="cursor" aria-hidden="true">▌</span>
-          </p>
-          <p class="hero-sub">
-            I build secure, scalable REST APIs and Spring Boot services for web applications.
-          </p>
-          <div class="hero-ctas">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="resume.pdf" class="btn btn-secondary" download>Download Resume</a>
-          </div>
-        </div>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="nav" id="top">
+    <div class="wrap nav-in">
+      <a class="brand" href="#home">Lyheng Symeng</a>
+      <nav id="menu" aria-label="Main">
+        <a href="#home" data-i18n="n_home">Home</a><a href="#about" data-i18n="n_about">About</a><a href="#skills"
+          data-i18n="n_skills">Skills</a><a href="#projects" data-i18n="n_projects">Projects</a><a href="#education"
+          data-i18n="n_edu">Education</a><a href="#contact" data-i18n="n_contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button id="lang" type="button" aria-label="Switch language to Khmer">KH</button>
+        <button id="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu">Menu</button>
       </div>
     </div>
+  </header>
 
-    <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
-      <span></span>
-    </a>
-  </section>
-
-  <!-- ============ ABOUT / #about ============ -->
-  <section class="section" id="about">
-    <div class="section-inner about-grid">
-      <div class="about-copy reveal">
-        <h2 class="section-title">About Me</h2>
-        <p>
-          I'm an IT student based in <strong>Phnom Penh, Cambodia</strong>, focused on becoming a
-          Java backend developer. I enjoy designing clean, layered architectures with Spring Boot,
-          building RESTful APIs, and working with relational databases.
-        </p>
-        <p>
-          My goal is to work on real-world backend systems that are secure, maintainable, and
-          performant &mdash; the kind of code a teammate can read a year from now without wincing.
-        </p>
-        <p>
-          I'm currently looking for <strong>internships</strong> and <strong>junior backend roles</strong>,
-          and I'm open to remote opportunities.
-        </p>
+  <main id="main">
+    <section id="home" class="hero wrap">
+      <div>
+        <h1>Lyheng Symeng</h1>
+        <p class="role"><span data-i18n="t1">Computer Science Student</span><br><span data-i18n="t2">Aspiring Junior
+            Full-Stack Developer</span></p>
+        <p class="intro" data-i18n="intro">I build practical software applications with a focus on backend development,
+          REST APIs, databases, and secure application design.</p>
+        <p class="btns"><a class="btn" href="#projects" data-i18n="b1">Explore My Projects</a><a class="btn line"
+            href="#contact" data-i18n="b2">Contact Me</a></p>
       </div>
+      <figure class="photo"><img src="images/Profile8.png" width="800" height="1000" border-radius="50%"
+          alt="Photo of Lyheng Symeng"></figure>
+    </section>
 
-      <!-- Instead of a plain avatar, a small "object" card that mirrors how a backend dev
-           would model this data: a POJO-style profile summary. -->
-      <div class="profile-card reveal" style="transition-delay:120ms">
-        <img
-          class="profile-avatar"
-          src="https://placehold.co/160x160/1b2430/e6edf3?text=LS"
-          alt="Placeholder avatar for <!-- REPLACE WITH YOUR NAME -->Lyheng Symeng"
-          width="80" height="80" loading="lazy"
-        />
-        <pre class="profile-code"><code><span class="tok-kw">class</span> <span class="tok-cls">Developer</span> {
-  name     = <span class="tok-str">"Lyheng Symeng"</span>;
-  role     = <span class="tok-str">"Backend Engineer"</span>;
-  stack    = [<span class="tok-str">"Java"</span>, <span class="tok-str">"Spring Boot"</span>];
-  location = <span class="tok-str">"Phnom Penh, KH"</span>;
-  status   = <span class="tok-str">"open_to_work"</span>;
-}</code></pre>
+    <section id="about" class="wrap sec split">
+      <h2 data-i18n="h_about">About Me</h2>
+      <div class="prose">
+        <p data-i18n="a1">I am a third-year Computer Science student at the Royal University of Phnom Penh.</p>
+        <p data-i18n="a2">My interests include backend development, full-stack application development, database design,
+          REST APIs, and application security.</p>
+        <p data-i18n="a3">Through my personal projects, I have been practicing how to build applications using Java,
+          Spring Boot, C#, ASP.NET Core Web API, Angular, PostgreSQL, and MySQL.</p>
+        <p data-i18n="a4">I am looking for an opportunity to grow as a Software Developer Intern or Junior Developer and
+          contribute to real-world software development projects.</p>
       </div>
+    </section>
+
+    <section id="skills" class="wrap sec">
+      <h2 data-i18n="h_skills">Skills</h2>
+      <div class="row">
+        <h3 data-i18n="s1">Programming Languages</h3>
+        <p>C#, Java, TypeScript, JavaScript</p>
+      </div>
+      <div class="row">
+        <h3 data-i18n="s2">Backend Development</h3>
+        <p>ASP.NET Core Web API, Spring Boot, REST API Development</p>
+      </div>
+      <div class="row">
+        <h3 data-i18n="s3">Frontend Development</h3>
+        <p>Angular, HTML5, CSS3, JavaScript, TypeScript</p>
+      </div>
+      <div class="row">
+        <h3 data-i18n="s4">Database</h3>
+        <p>PostgreSQL, MySQL, Entity Framework Core</p>
+      </div>
+      <div class="row">
+        <h3 data-i18n="s5">Development Tools</h3>
+        <p>Git, GitHub, Swagger, Postman, Docker Compose</p>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap sec">
+      <h2 data-i18n="h_proj">Projects</h2>
+      <article class="proj wide">
+        <figure><img src="assets/images/banking-backend-placeholder.svg" width="1600" height="900"
+            alt="Placeholder for a Banking Backend project screenshot" loading="lazy"></figure>
+        <div class="pbody">
+          <div>
+            <p class="cat" data-i18n="c1">Backend Application</p>
+            <h3>Banking Backend</h3>
+          </div>
+          <div>
+            <p data-i18n="d1">A backend banking application focused on authentication, authorization, customer
+              ownership, account management, and secure financial transaction operations.</p>
+            <ul class="tags">
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>Spring Security</li>
+              <li>JWT</li>
+              <li>MySQL</li>
+              <li>Maven</li>
+            </ul>
+            <p class="btns"><button class="btn" type="button" data-open="d-bank" data-i18n="more">View
+                details</button><a class="btn line" href="https://github.com/lyhengsymeng-create/banking-backend"
+                target="_blank" rel="noopener" data-i18n="gh">View on GitHub</a></p>
+          </div>
+        </div>
+      </article>
+      <article class="proj split2">
+        <div class="pbody1">
+          <p class="cat" data-i18n="c2">Full-Stack Application</p>
+          <h3>Inventory Management System</h3>
+          <p data-i18n="d2">An inventory management application designed to manage products, warehouses, inventory
+            balances, stock movements, reservations, and stock reconciliation.</p>
+          <ul class="tags">
+            <li>C#</li>
+            <li>ASP.NET Core Web API</li>
+            <li>Angular</li>
+            <li>PostgreSQL</li>
+            <li>Entity Framework Core</li>
+          </ul>
+          <p class="btns"><button class="btn" type="button" data-open="d-inv" data-i18n="more">View details</button><a
+              class="btn line" href="https://github.com/lyhengsymeng-create/InventoryManagementSystem" target="_blank"
+              rel="noopener" data-i18n="gh">View on GitHub</a></p>
+        </div>
+        <figure><img src="assets/images/inventory-management-placeholder.svg" width="1200" height="900"
+            alt="Placeholder for an Inventory Management System project screenshot" loading="lazy"></figure>
+      </article>
+    </section>
+
+    <section id="education" class="wrap sec">
+      <h2 data-i18n="h_edu">Education &amp; Experience</h2>
+      <div class="row">
+        <h3 data-i18n="e1">Education</h3>
+        <p><strong data-i18n="rupp">Royal University of Phnom Penh (RUPP)</strong><br><span data-i18n="e1b">Third-year
+            Computer Science Student</span></p>
+      </div>
+      <div class="row">
+        <h3 data-i18n="e2">Additional Training</h3>
+        <div>
+          <p><strong>ANT Technology Training Center</strong><br><span data-i18n="e2b">Foundation Web Development,
+              6-month program</span></p>
+          <figure class="cert"><img src="assets/images/certificate-placeholder.svg" width="1200" height="900"
+              alt="Placeholder for the Foundation Web Development certificate image" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="row">
+        <h3 data-i18n="e3">Experience</h3>
+        <p><strong data-i18n="x1">Customer Service Experience</strong><br><span data-i18n="x2">Approximately one year of
+            experience helping in a small family business, assisting customers and supporting daily business
+            activities.</span></p>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap sec">
+      <h2 data-i18n="h_contact">Let's Connect</h2>
+      <p class="prose big" data-i18n="c_text">I am interested in Software Developer Internship and Junior Developer
+        opportunities.</p>
+      <p><a class="mail" href="mailto:lyhengsymeng@gmail.com">lyhengsymeng@gmail.com</a></p>
+      <p class="btns"><a class="btn" href="mailto:lyhengsymeng@gmail.com" data-i18n="c_btn">Email Me</a><a
+          class="btn line" href="https://github.com/lyhengsymeng-create" target="_blank" rel="noopener">GitHub</a><a
+          class="btn line" href="https://www.linkedin.com/in/lyheng-symeng/" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+  <dialog id="d-bank" aria-labelledby="d-bank-t">
+    <div class="dlg">
+      <h3 id="d-bank-t">Banking Backend</h3>
+      <p class="cat" data-i18n="dh">Implementation areas</p>
+      <ul data-i18n="l1">
+        <li>User authentication</li>
+        <li>JWT-based authentication</li>
+        <li>Role-based access control</li>
+        <li>Customer ownership authorization</li>
+        <li>Account management</li>
+        <li>Deposit and withdrawal operations</li>
+        <li>Money transfer operations</li>
+        <li>Transaction authorization and security</li>
+        <li>Automated tests for security-related behavior</li>
+      </ul>
+      <p class="btns"><a class="btn" href="https://github.com/lyhengsymeng-create/banking-backend" target="_blank"
+          rel="noopener" data-i18n="gh">View on GitHub</a><button class="btn line" type="button" data-close
+          data-i18n="close">Close</button></p>
     </div>
-  </section>
-
-  <!-- ============ PROJECTS / #projects ============ -->
-  <section class="section section-alt" id="projects">
-    <div class="section-inner">
-      <h2 class="section-title reveal">Selected Projects</h2>
-      <p class="section-subtitle reveal">A few backend-focused projects I've built or designed.</p>
-
-      <div class="project-grid">
-
-        <article class="project-card reveal">
-          <div class="endpoint-row">
-            <span class="method method-post">POST</span>
-            <code class="endpoint-path">/api/tasks</code>
-          </div>
-          <h3 class="project-title">Task Management REST API</h3>
-          <p class="project-desc">
-            A RESTful API for managing tasks and users, built with Spring Boot and MySQL.
-            Implements layered architecture (controller&ndash;service&ndash;repository), DTOs,
-            validation, and centralized exception handling.
-          </p>
-          <ul class="tag-list" aria-label="Technologies used">
-            <li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">Spring Data JPA</li>
-            <li class="tag">MySQL</li><li class="tag">REST</li>
-          </ul>
-          <div class="card-actions">
-            <a href="#" class="btn btn-ghost">View Details</a>
-            <a href="https://github.com/yourusername/task-management-api" class="btn btn-link" target="_blank" rel="noopener">GitHub &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="transition-delay:120ms">
-          <div class="endpoint-row">
-            <span class="method method-get">GET</span>
-            <code class="endpoint-path">/api/auth/session</code>
-          </div>
-          <h3 class="project-title">Secure Banking User System</h3>
-          <p class="project-desc">
-            A conceptual secure user-management system for a banking app. Focus on
-            authentication, authorization, and secure password handling using
-            Spring Security concepts.
-          </p>
-          <ul class="tag-list" aria-label="Technologies used">
-            <li class="tag">Java</li><li class="tag">Spring Security</li><li class="tag">REST</li><li class="tag">MySQL</li>
-          </ul>
-          <div class="card-actions">
-            <a href="#" class="btn btn-ghost">View Details</a>
-            <a href="https://github.com/yourusername/secure-banking-users" class="btn btn-link" target="_blank" rel="noopener">GitHub &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-card reveal" style="transition-delay:240ms">
-          <div class="endpoint-row">
-            <span class="method method-put">PUT</span>
-            <code class="endpoint-path">/api/orders/{id}</code>
-          </div>
-          <h3 class="project-title">Order &amp; Customer Management</h3>
-          <p class="project-desc">
-            Backend design for an order and customer management system. Covers entities,
-            relationships, and API endpoints for customers, orders, and invoices.
-          </p>
-          <ul class="tag-list" aria-label="Technologies used">
-            <li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">REST</li><li class="tag">Database Design</li>
-          </ul>
-          <div class="card-actions">
-            <a href="#" class="btn btn-ghost">View Details</a>
-            <a href="https://github.com/yourusername/order-customer-management" class="btn btn-link" target="_blank" rel="noopener">GitHub &rarr;</a>
-          </div>
-        </article>
-
-        <!-- REPLACE OR REMOVE: a 4th project slot if you have one -->
-        <article class="project-card reveal" style="transition-delay:360ms">
-          <div class="endpoint-row">
-            <span class="method method-delete">DELETE</span>
-            <code class="endpoint-path">/api/inventory/{sku}</code>
-          </div>
-          <h3 class="project-title">Inventory Tracking Service</h3>
-          <p class="project-desc">
-            A small service for tracking stock levels across warehouses, with scheduled
-            jobs for low-stock alerts and a versioned REST contract.
-          </p>
-          <ul class="tag-list" aria-label="Technologies used">
-            <li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">PostgreSQL</li><li class="tag">Maven</li>
-          </ul>
-          <div class="card-actions">
-            <a href="#" class="btn btn-ghost">View Details</a>
-            <a href="https://github.com/yourusername/inventory-service" class="btn btn-link" target="_blank" rel="noopener">GitHub &rarr;</a>
-          </div>
-        </article>
-
-      </div>
+  </dialog>
+  <dialog id="d-inv" aria-labelledby="d-inv-t">
+    <div class="dlg">
+      <h3 id="d-inv-t">Inventory Management System</h3>
+      <p class="cat" data-i18n="dh">Implementation areas</p>
+      <ul data-i18n="l2">
+        <li>Product management</li>
+        <li>Warehouse management</li>
+        <li>Stock movement management</li>
+        <li>Stock reservations</li>
+        <li>Inventory reconciliation</li>
+        <li>Backend API development</li>
+        <li>Database integration</li>
+      </ul>
+      <p class="btns"><a class="btn" href="https://github.com/lyhengsymeng-create/InventoryManagementSystem"
+          target="_blank" rel="noopener" data-i18n="gh">View on GitHub</a><button class="btn line" type="button"
+          data-close data-i18n="close">Close</button></p>
     </div>
-  </section>
+  </dialog>
 
-  <!-- ============ SKILLS / #skills ============ -->
-  <section class="section" id="skills">
-    <div class="section-inner">
-      <h2 class="section-title reveal">Skills &amp; Technologies</h2>
-
-      <div class="skills-grid">
-        <div class="skill-group reveal">
-          <p class="skill-prompt"><span class="prompt">$</span> cat languages.txt</p>
-          <ul class="badge-list">
-            <li class="badge">Java</li><li class="badge">SQL</li><li class="badge">JavaScript</li>
-          </ul>
-        </div>
-
-        <div class="skill-group reveal" style="transition-delay:100ms">
-          <p class="skill-prompt"><span class="prompt">$</span> cat frameworks.txt</p>
-          <ul class="badge-list">
-            <li class="badge">Spring Boot</li><li class="badge">Spring MVC</li>
-            <li class="badge">Spring Security</li><li class="badge">Spring Data JPA</li>
-          </ul>
-        </div>
-
-        <div class="skill-group reveal" style="transition-delay:200ms">
-          <p class="skill-prompt"><span class="prompt">$</span> cat tools.txt</p>
-          <ul class="badge-list">
-            <li class="badge">Maven</li><li class="badge">Git</li><li class="badge">Postman</li>
-          </ul>
-        </div>
-
-        <div class="skill-group reveal" style="transition-delay:300ms">
-          <p class="skill-prompt"><span class="prompt">$</span> cat databases.txt</p>
-          <ul class="badge-list">
-            <li class="badge">MySQL</li><li class="badge">PostgreSQL</li>
-          </ul>
-        </div>
+  <footer class="foot">
+    <div class="wrap fgrid">
+      <div>
+        <p class="brand">Lyheng Symeng</p>
+        <p class="small" data-i18n="f1">Computer Science student building practical, secure software.</p>
+        <p class="small">© <span id="year"></span></p>
       </div>
+      <nav aria-label="Footer"><a href="#home" data-i18n="n_home">Home</a><a href="#projects"
+          data-i18n="n_projects">Projects</a><a href="#education" data-i18n="n_edu">Education</a><a href="#contact"
+          data-i18n="n_contact">Contact</a></nav>
+      <nav aria-label="Contact links"><a href="https://github.com/lyhengsymeng-create" target="_blank"
+          rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/lyheng-symeng/" target="_blank"
+          rel="noopener">LinkedIn</a><a href="mailto:lyhengsymeng@gmail.com">Email</a></nav>
     </div>
-  </section>
-
-  <!-- ============ CONTACT / #contact ============ -->
-  <section class="section section-alt" id="contact">
-    <div class="section-inner contact-grid">
-      <div class="contact-copy reveal">
-        <h2 class="section-title">Get In Touch</h2>
-        <p>
-          I'm open to internships, junior backend roles, and collaborative projects.
-          Feel free to reach out via email or social media.
-        </p>
-        <ul class="contact-list">
-          <li>
-            <span class="contact-label">Email</span>
-            <a href="mailto:your.email@example.com"><!-- REPLACE WITH YOUR EMAIL -->your.email@example.com</a>
-          </li>
-          <li>
-            <span class="contact-label">GitHub</span>
-            <a href="https://github.com/yourusername" target="_blank" rel="noopener"><!-- REPLACE WITH YOUR GITHUB -->github.com/yourusername</a>
-          </li>
-          <li>
-            <span class="contact-label">LinkedIn</span>
-            <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener"><!-- REPLACE WITH YOUR LINKEDIN -->linkedin.com/in/yourusername</a>
-          </li>
-          <li>
-            <span class="contact-label">Location</span>
-            <span>Phnom Penh, Cambodia</span>
-          </li>
-        </ul>
-      </div>
-
-      <form class="contact-form reveal" id="contactForm" style="transition-delay:120ms" novalidate>
-        <div class="form-row">
-          <label for="ctName">Name</label>
-          <input type="text" id="ctName" name="name" autocomplete="name" required minlength="2" />
-          <span class="form-error" id="err-ctName" role="alert"></span>
-        </div>
-        <div class="form-row">
-          <label for="ctEmail">Email</label>
-          <input type="email" id="ctEmail" name="email" autocomplete="email" required />
-          <span class="form-error" id="err-ctEmail" role="alert"></span>
-        </div>
-        <div class="form-row">
-          <label for="ctMessage">Message</label>
-          <textarea id="ctMessage" name="message" rows="4" required minlength="10"></textarea>
-          <span class="form-error" id="err-ctMessage" role="alert"></span>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-        <p class="form-success" id="formSuccess" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-</main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="footer-inner">
-    <p>&copy; <span id="year"></span> <!-- REPLACE WITH YOUR NAME -->Sokha Chan. All rights reserved.</p>
-    <ul class="footer-links">
-      <li><a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="mailto:your.email@example.com">Email</a></li>
-    </ul>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+  </footer>
+  <script src="js/script.js"></script>
 </body>
+
 </html>

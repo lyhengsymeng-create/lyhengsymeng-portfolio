@@ -1,215 +1,70 @@
-/* =========================================================================
-   script.js — vanilla JS, no dependencies.
-   Sections:
-   1. Nav logo letter reveal
-   2. Mobile menu (hamburger)
-   3. Theme (dark/light) toggle
-   4. Hero role typing/rotating animation
-   5. Scroll-triggered reveal animations (IntersectionObserver)
-   6. Contact form validation
-   ========================================================================= */
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  /* ---------------------------------------------------------------------
-     1. NAV LOGO — split "sokha.dev()" into per-character spans so the CSS
-        drop-in + glow-sweep animation (see styles.css .logo-text) can
-        stagger each letter individually.
-     --------------------------------------------------------------------- */
-  const logoText = document.getElementById('logoText');
-  if (logoText) {
-    const raw = logoText.dataset.text || logoText.textContent;
-    logoText.textContent = '';
-    [...raw].forEach((ch, i) => {
-      const span = document.createElement('span');
-      span.className = 'char';
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      span.style.animationDelay = `${i * 45}ms`; // staggered drop-in
-      logoText.appendChild(span);
-    });
-    // Kick off the gradient glow sweep once the drop-in has played
-    setTimeout(() => logoText.classList.add('glow'), raw.length * 45 + 500);
+// Centralized translations. English is read from the page itself at startup (translations.en),
+// so the HTML is never duplicated per language. Technology names are intentionally not translated.
+const translations = {
+  en: {},
+  km: {
+    skip: "រំលងទៅមាតិកា", n_home: "ទំព័រដើម", n_about: "អំពីខ្ញុំ", n_skills: "ជំនាញ", n_projects: "គម្រោង", n_edu: "ការអប់រំ", n_contact: "ទំនាក់ទំនង", menu: "ម៉ឺនុយ",
+    t1: "និស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ", t2: "ប្រាថ្នាធ្វើជាអ្នកអភិវឌ្ឍន៍ Full-Stack កម្រិតចាប់ផ្តើម",
+    intro: "ខ្ញុំបង្កើតកម្មវិធីជាក់ស្តែង ដោយផ្តោតលើការអភិវឌ្ឍ Backend, REST API, មូលដ្ឋានទិន្នន័យ និងការរចនាកម្មវិធីដែលមានសុវត្ថិភាព។",
+    b1: "ស្វែងរកគម្រោងរបស់ខ្ញុំ", b2: "ទាក់ទងខ្ញុំ",
+    h_about: "អំពីខ្ញុំ",
+    a1: "ខ្ញុំជានិស្សិតឆ្នាំទី៣ផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រនៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ។",
+    a2: "ខ្ញុំចាប់អារម្មណ៍លើការអភិវឌ្ឍកម្មវិធី Backend និង Full-Stack ការរចនាមូលដ្ឋានទិន្នន័យ REST API និងសុវត្ថិភាពកម្មវិធី។",
+    a3: "តាមរយៈគម្រោងផ្ទាល់ខ្លួន ខ្ញុំបានហាត់សាងសង់កម្មវិធីដោយប្រើ Java, Spring Boot, C#, ASP.NET Core Web API, Angular, PostgreSQL និង MySQL។",
+    a4: "ខ្ញុំកំពុងស្វែងរកឱកាសដើម្បីរីកចម្រើនជាអ្នកអភិវឌ្ឍន៍កម្មសិក្សា ឬអ្នកអភិវឌ្ឍន៍កម្រិតចាប់ផ្តើម និងចូលរួមក្នុងគម្រោងកម្មវិធីជាក់ស្តែង។",
+    h_skills: "ជំនាញ", s1: "ភាសាសរសេរកម្មវិធី", s2: "ការអភិវឌ្ឍ Backend", s3: "ការអភិវឌ្ឍ Frontend", s4: "មូលដ្ឋានទិន្នន័យ", s5: "ឧបករណ៍អភិវឌ្ឍន៍",
+    h_proj: "គម្រោង", c1: "កម្មវិធី Backend", c2: "កម្មវិធី Full-Stack",
+    d1: "កម្មវិធីធនាគារ Backend ដែលផ្តោតលើការផ្ទៀងផ្ទាត់ ការអនុញ្ញាត ម្ចាស់អតិថិជន ការគ្រប់គ្រងគណនី និងប្រតិបត្តិការហិរញ្ញវត្ថុដែលមានសុវត្ថិភាព។",
+    d2: "កម្មវិធីគ្រប់គ្រងសារពើភ័ណ្ឌ សម្រាប់គ្រប់គ្រងផលិតផល ឃ្លាំង សមតុល្យសារពើភ័ណ្ឌ ចលនាស្តុក ការកក់ស្តុក និងការផ្ទៀងផ្ទាត់ស្តុក។",
+    more: "មើលព័ត៌មានលម្អិត", gh: "មើលលើ GitHub", close: "បិទ", dh: "ផ្នែកដែលបានអនុវត្ត",
+    l1: "<li>ការផ្ទៀងផ្ទាត់អ្នកប្រើប្រាស់</li><li>ការផ្ទៀងផ្ទាត់ដោយ JWT</li><li>ការគ្រប់គ្រងសិទ្ធិតាមតួនាទី</li><li>ការអនុញ្ញាតតាមម្ចាស់អតិថិជន</li><li>ការគ្រប់គ្រងគណនី</li><li>ប្រតិបត្តិការដាក់ប្រាក់ និងដកប្រាក់</li><li>ប្រតិបត្តិការផ្ទេរប្រាក់</li><li>ការអនុញ្ញាត និងសុវត្ថិភាពប្រតិបត្តិការ</li><li>តេស្តស្វ័យប្រវត្តិសម្រាប់ឥរិយាបថសុវត្ថិភាព</li>",
+    l2: "<li>ការគ្រប់គ្រងផលិតផល</li><li>ការគ្រប់គ្រងឃ្លាំង</li><li>ការគ្រប់គ្រងចលនាស្តុក</li><li>ការកក់ស្តុក</li><li>ការផ្ទៀងផ្ទាត់សារពើភ័ណ្ឌ</li><li>ការអភិវឌ្ឍ Backend API</li><li>ការតភ្ជាប់មូលដ្ឋានទិន្នន័យ</li>",
+    h_edu: "ការអប់រំ និងបទពិសោធន៍", e1: "ការអប់រំ", rupp: "សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ (RUPP)", e1b: "និស្សិតឆ្នាំទី៣ផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រ",
+    e2: "ការបណ្តុះបណ្តាលបន្ថែម", e2b: "Foundation Web Development កម្មវិធី ៦ ខែ",
+    e3: "បទពិសោធន៍", x1: "បទពិសោធន៍សេវាអតិថិជន", x2: "ប្រហែលមួយឆ្នាំ ជួយក្នុងអាជីវកម្មគ្រួសារតូចមួយ ដោយបម្រើអតិថិជន និងជួយការងារអាជីវកម្មប្រចាំថ្ងៃ។",
+    h_contact: "តភ្ជាប់ជាមួយខ្ញុំ", c_text: "ខ្ញុំចាប់អារម្មណ៍លើឱកាសកម្មសិក្សាអ្នកអភិវឌ្ឍន៍កម្មវិធី និងអ្នកអភិវឌ្ឍន៍កម្រិតចាប់ផ្តើម។", c_btn: "ផ្ញើអ៊ីមែលមកខ្ញុំ",
+    f1: "និស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ ដែលកសាងកម្មវិធីជាក់ស្តែង និងមានសុវត្ថិភាព។"
   }
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
 
-  /* ---------------------------------------------------------------------
-     2. MOBILE MENU
-     --------------------------------------------------------------------- */
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const mobileOverlay = document.getElementById('mobileOverlay');
+const nodes = $$("[data-i18n]");
+nodes.forEach(n => { translations.en[n.dataset.i18n] = n.innerHTML; });
 
-  function closeMobileMenu() {
-    hamburger.classList.remove('open');
-    mobileMenu.classList.remove('open');
-    mobileOverlay.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }
-  function toggleMobileMenu() {
-    const isOpen = mobileMenu.classList.toggle('open');
-    hamburger.classList.toggle('open', isOpen);
-    mobileOverlay.classList.toggle('open', isOpen);
-    hamburger.setAttribute('aria-expanded', String(isOpen));
-  }
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { const v = translations[lang][n.dataset.i18n]; if (v !== undefined) n.innerHTML = v; });
+  const btn = $("#lang");
+  btn.textContent = lang === "km" ? "EN" : "KH";
+  btn.setAttribute("aria-label", lang === "km" ? "Switch language to English" : "Switch language to Khmer");
+  store.set("lang", lang);
+}
+if (store.get("lang") === "km") setLang("km");
+$("#lang").addEventListener("click", () => setLang(document.documentElement.lang === "km" ? "en" : "km"));
 
-  hamburger?.addEventListener('click', toggleMobileMenu);
-  mobileOverlay?.addEventListener('click', closeMobileMenu);
-  document.querySelectorAll('.mobile-link').forEach(link => {
-    link.addEventListener('click', closeMobileMenu);
-  });
-  // Close on Escape for keyboard users
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMobileMenu();
-  });
+const menu = $("#menu"), burger = $("#burger");
+burger.addEventListener("click", () => burger.setAttribute("aria-expanded", String(menu.classList.toggle("open"))));
+$$("#menu a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); burger.focus(); } });
 
-  /* ---------------------------------------------------------------------
-     3. THEME TOGGLE (dark default, light optional)
-        Uses an in-memory preference plus the OS setting on first load.
-        (No localStorage — keeps this file friendly to sandboxed previews;
-        feel free to add localStorage.setItem('theme', ...) once this is
-        hosted on your own domain if you'd like it to persist.)
-     --------------------------------------------------------------------- */
-  const root = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
+const nav = $("#top");
+const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) $$("#menu a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("main section").forEach(s => io.observe(s));
+}
 
-  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-  if (prefersLight) {
-    root.setAttribute('data-theme', 'light');
-    themeToggle?.setAttribute('aria-pressed', 'false');
-  }
-
-  themeToggle?.addEventListener('click', () => {
-    const isDark = root.getAttribute('data-theme') !== 'light';
-    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    themeToggle.setAttribute('aria-pressed', String(!isDark));
-  });
-
-  /* ---------------------------------------------------------------------
-     4. HERO ROLE TYPING / ROTATING ANIMATION
-        Cycles through role titles with a type-then-delete effect.
-     --------------------------------------------------------------------- */
-  const roleTextEl = document.getElementById('roleText');
-  const roles = [
-    'Java Backend Developer',
-    'Spring Boot Engineer',
-    'REST API Developer'
-  ];
-
-  if (roleTextEl) {
-    let roleIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-
-    const TYPE_SPEED = 65;
-    const DELETE_SPEED = 35;
-    const HOLD_TIME = 1400; // pause once fully typed
-
-    function tick() {
-      const current = roles[roleIndex];
-
-      if (!deleting) {
-        charIndex++;
-        roleTextEl.textContent = current.slice(0, charIndex);
-        if (charIndex === current.length) {
-          deleting = true;
-          return setTimeout(tick, HOLD_TIME);
-        }
-        return setTimeout(tick, TYPE_SPEED);
-      }
-
-      charIndex--;
-      roleTextEl.textContent = current.slice(0, charIndex);
-      if (charIndex === 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        return setTimeout(tick, 300);
-      }
-      return setTimeout(tick, DELETE_SPEED);
-    }
-
-    // Start the typing loop after the hero's own fade-in animation begins
-    setTimeout(tick, 550);
-  }
-
-  /* ---------------------------------------------------------------------
-     5. SCROLL-TRIGGERED REVEALS
-        Adds .visible to any .reveal element once it enters the viewport.
-        Project cards / skill groups use CSS transition-delay (inline
-        style) or nth-child delays for the staggered cascade effect.
-     --------------------------------------------------------------------- */
-  const revealEls = document.querySelectorAll('.reveal');
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target); // animate once
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-    revealEls.forEach(el => observer.observe(el));
-  } else {
-    // Fallback: no IntersectionObserver support — just show everything
-    revealEls.forEach(el => el.classList.add('visible'));
-  }
-
-  /* ---------------------------------------------------------------------
-     6. CONTACT FORM — front-end only validation, no backend.
-     --------------------------------------------------------------------- */
-  const form = document.getElementById('contactForm');
-  const successMsg = document.getElementById('formSuccess');
-
-  function setError(id, message) {
-    const errorEl = document.getElementById(`err-${id}`);
-    const row = document.getElementById(id)?.closest('.form-row');
-    if (errorEl) errorEl.textContent = message || '';
-    if (row) row.classList.toggle('invalid', Boolean(message));
-  }
-
-  function validateField(field) {
-    if (field.validity.valueMissing) {
-      return field.tagName === 'TEXTAREA' ? 'Please add a short message.' : 'This field is required.';
-    }
-    if (field.validity.typeMismatch && field.type === 'email') {
-      return 'Please enter a valid email address.';
-    }
-    if (field.validity.tooShort) {
-      return `Please enter at least ${field.minLength} characters.`;
-    }
-    return '';
-  }
-
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault(); // no backend — handle entirely client-side
-
-    const fields = [form.ctName, form.ctEmail ?? document.getElementById('ctEmail'), document.getElementById('ctMessage')];
-    // Re-query explicitly by id to avoid name/id mismatches
-    const nameField = document.getElementById('ctName');
-    const emailField = document.getElementById('ctEmail');
-    const messageField = document.getElementById('ctMessage');
-
-    let hasError = false;
-    [nameField, emailField, messageField].forEach(field => {
-      const msg = validateField(field);
-      setError(field.id, msg);
-      if (msg) hasError = true;
-    });
-
-    if (hasError) {
-      successMsg.textContent = '';
-      return;
-    }
-
-    // Simulate a successful send
-    successMsg.textContent = `Thanks, ${nameField.value.split(' ')[0]}! Your message has been noted — I'll get back to you soon.`;
-    form.reset();
-  });
-
-  /* ---------------------------------------------------------------------
-     Footer year
-     --------------------------------------------------------------------- */
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
+$$("[data-open]").forEach(b => b.addEventListener("click", () => {
+  const d = document.getElementById(b.dataset.open);
+  typeof d.showModal === "function" ? d.showModal() : d.setAttribute("open", "");
+}));
+$$("dialog").forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  d.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => d.close()));
 });
+
+$("#year").textContent = new Date().getFullYear();
